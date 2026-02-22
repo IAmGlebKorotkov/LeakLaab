@@ -1,0 +1,13 @@
+//
+//  TimerState.swift
+//  LEAKS_101_2
+//
+//  Created by dark type on 20.02.2026.
+//
+
+
+enum TimerState {
+    case idle
+    case running
+    case paused
+}
