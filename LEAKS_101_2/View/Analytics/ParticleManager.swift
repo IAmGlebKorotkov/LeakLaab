@@ -7,8 +7,9 @@
 
 import UIKit
 
-final class ParticleManager {
 
+final class ParticleManager {
+    
     private var onSpawnParticle: ((CGPoint) -> Void)?
     private var spawnTimer: Timer?
     
@@ -24,5 +25,8 @@ final class ParticleManager {
     
     func stopSpawning() {
         spawnTimer?.invalidate()
+        spawnTimer = nil
+        onSpawnParticle = nil
     }
+    
 }

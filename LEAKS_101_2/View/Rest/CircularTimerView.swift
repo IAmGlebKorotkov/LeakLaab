@@ -9,7 +9,7 @@ import UIKit
 
 final class CircularTimerView: UIView {
     
-    var delegate: CircularTimerViewDelegate?
+    weak var delegate: CircularTimerViewDelegate?
     
     private var secondsRemaining = 0
     private var timer: Timer?

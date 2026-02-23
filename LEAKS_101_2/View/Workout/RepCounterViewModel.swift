@@ -57,8 +57,8 @@ class RepCounterViewModel {
             currentReps.value = 0
             
             let newSet = WorkoutSet(id: UUID(), reps: finishedReps, weight: weight, date: Date(), highestGrade: finishedGrade)
-            analytics.save(set: newSet) {
-                self.loadHistory()
+            analytics.save(set: newSet) { [weak self] in
+                self?.loadHistory()
             }
         }
     }

@@ -73,13 +73,17 @@ final class RestTimerViewModel {
     
     private func scheduleNextQuoteFetch() async {
         do {
-
             try await Task.sleep(nanoseconds: 10_000_000_000)
         } catch {
-            print("Quote polling delay was interrupted: \(error.localizedDescription)")
+            print("Quote polling cancelled: \(error.localizedDescription)")
+            return
         }
         
+        guard !Task.isCancelled else { return }
+        
         let quote = await self.motivationService.fetchQuote()
+        
+        guard !Task.isCancelled else { return }
         
         await MainActor.run {
             self.quoteText.value = quote

@@ -124,8 +124,8 @@ final class AnalyticsViewController: UIViewController {
         }
         
         let spawnArea = CGRect(x: 0, y: view.bounds.midY + 100, width: view.bounds.width, height: 50)
-        particleManager.startSpawning(in: spawnArea) { spawnPoint in
-            self.spawnFloatingFlame(at: spawnPoint)
+        particleManager.startSpawning(in: spawnArea) { [weak self] spawnPoint in
+            self?.spawnFloatingFlame(at: spawnPoint)
         }
     }
     

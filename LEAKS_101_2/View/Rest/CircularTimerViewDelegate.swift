@@ -5,6 +5,6 @@
 //  Created by dark type on 20.02.2026.
 //
 
-protocol CircularTimerViewDelegate {
+protocol CircularTimerViewDelegate: AnyObject {
     func timerDidFinish()
 }

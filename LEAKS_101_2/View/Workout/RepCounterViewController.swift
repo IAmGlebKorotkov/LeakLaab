@@ -165,15 +165,22 @@ class RepCounterViewController: UIViewController, UITableViewDataSource, UITable
         animation.timingFunctions = [CAMediaTimingFunction(name: .easeInEaseOut)]
         
         let delegate = PathAnimationDelegate()
-
-        delegate.onCompletion = {
+        activeAnimationDelegates.append(delegate)
+        
+        delegate.onCompletion = { [weak self, weak delegate] in
+            guard let self = self else { return }
+            
             self.repLabel.transform = CGAffineTransform(scaleX: 1.2, y: 1.2)
-            UIView.animate(withDuration: 0.2) { self.repLabel.transform = .identity }
+            UIView.animate(withDuration: 0.2) {
+                self.repLabel.transform = .identity
+            }
+            
+            if let delegate = delegate {
+                self.activeAnimationDelegates.removeAll { $0 === delegate }
+            }
         }
         
         animation.delegate = delegate
-        activeAnimationDelegates.append(delegate)
-        
         repLabel.layer.add(animation, forKey: "jump")
     }
     

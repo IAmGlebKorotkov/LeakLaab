@@ -79,36 +79,37 @@ final class RestTimerViewController: UIViewController, CircularTimerViewDelegate
     
     private func bindViewModel() {
         
-        viewModel.state.bind { state in
-            self.updateUIForState(state)
+        viewModel.state.bind { [weak self] state in
+            self?.updateUIForState(state)
         }
         
-        viewModel.quoteText.bind { text in
+        viewModel.quoteText.bind { [weak self] text in
+            guard let self = self else { return }
             UIView.transition(with: self.quoteLabel, duration: 0.5, options: .transitionCrossDissolve, animations: {
                 self.quoteLabel.text = text
-            })
+            }, completion: nil)
         }
         
-        viewModel.timerCommand.bind { command in
+        viewModel.timerCommand.bind { [weak self] command in
             guard let command = command else { return }
             switch command {
             case .start(let seconds):
-                self.timerView.start(seconds: seconds)
+                self?.timerView.start(seconds: seconds)
             case .pause:
-                self.timerView.pause()
+                self?.timerView.pause()
             case .resume:
-                self.timerView.resume()
+                self?.timerView.resume()
             case .stop:
-                self.timerView.stop()
+                self?.timerView.stop()
             }
         }
         
-        viewModel.triggerAlarm.bind { _ in
+        viewModel.triggerAlarm.bind { [weak self] _ in
             UIView.animate(withDuration: 0.2, animations: {
-                self.view.backgroundColor = .systemRed.withAlphaComponent(0.3)
+                self?.view.backgroundColor = .systemRed.withAlphaComponent(0.3)
             }) { _ in
                 UIView.animate(withDuration: 0.5) {
-                    self.view.backgroundColor = .systemBackground
+                    self?.view.backgroundColor = .systemBackground
                 }
             }
         }
