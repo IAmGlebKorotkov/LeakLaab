@@ -40,6 +40,11 @@ final class AnalyticsViewController: UIViewController {
         super.viewWillDisappear(animated)
         particleManager.stopSpawning()
         
+        displayLink?.invalidate()
+        displayLink = nil
+        
+        tickingTimer?.invalidate()
+        tickingTimer = nil
     }
     
     private func setupUI() {

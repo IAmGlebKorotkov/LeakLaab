@@ -65,9 +65,8 @@ final class RestTimerViewModel {
     
     private func startRefetchingQuotes() {
         quoteRefetchTask?.cancel()
-        
-        quoteRefetchTask = Task {
-            await scheduleNextQuoteFetch()
+        quoteRefetchTask = Task { [weak self] in
+            await self?.scheduleNextQuoteFetch()
         }
     }
     
